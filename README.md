@@ -16,21 +16,10 @@ Use the map below to see **where everything lives** and **what each file does**.
 ---
 
 ## `Real Data Analysis/`
-- **heart.R**  
-  End-to-end script for the cross-site (server-wise) heart-disease experiment:
-  - loads the four UCI cohorts (Cleveland, Hungary, Switzerland, Long Beach),
-  - cleans/encodes features, sets up target/source splits,
-  - runs the kernel-based adaptor and prints a train×test accuracy heatmap.
+- **heart.R** — Main real-data analysis driver (loads data, performs preprocessing, modeling/evaluation, and produces summary plots).
+- **drift_detection.R** — Outputs an accuracy heatmap for different target-source pairs showing distributional heterogeneity.
+- **method-functions-fastcov.R** — Helper functions used by the real-data scripts (preprocessing, kernels, prediction/adaptation wrappers, simple evaluation helpers).
 
-- **drift_detection.R**  
-  Alternative analysis/diagnostics on the same data using the same function toolkit.
-
-- **method-functions-fastcov.R**  
-  Helper functions for the real-data scripts:
-  - preprocessing utilities (scaling, label binarization),
-  - kernel definitions (`triangular_kernel`, `rectangular_kernel`),
-  - predictors/adaptors (`p_kernel`, `p_kern_adapt`),
-  - simple evaluation helpers.
 
 ### `Real Data Analysis/heart+disease/` (UCI dataset bundle)
 - **processed.cleveland.data**  
